@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useWallet } from '../context/WalletContext';
 import { useLanguage } from '../context/LanguageContext';
-import { OnlineCounter } from './OnlineCounter';
 import { DepositModal } from './DepositModal';
 import { playClick } from '../utils/sounds';
 import type { Currency } from '../types';
@@ -60,27 +59,26 @@ export function Header() {
                 }}>
                 CryptoBet
               </p>
-              <p className="text-[9px] leading-none mt-0.5 tracking-widest" style={{ color: 'rgba(255,255,255,0.3)' }}>PREMIUM CASINO</p>
+              <p className="text-[9px] leading-none mt-0.5 tracking-widest max-[420px]:hidden" style={{ color: 'rgba(255,255,255,0.3)' }}>PREMIUM CASINO</p>
             </div>
           </div>
 
-          {/* Online Counter */}
-          <OnlineCounter />
+          {/* Online Counter REMOVED */}
 
           {/* Deposit Button — Premium Gold */}
           <button onClick={() => { playClick(); setShowDeposit(true); }}
-            className="btn-premium-gold flex items-center gap-1.5 px-4 py-2 text-xs font-bold tracking-wide active:scale-95 flex-shrink-0"
+            className="btn-premium-gold flex items-center gap-1.5 px-4 py-2 text-xs font-bold tracking-wide active:scale-95 flex-shrink-0 max-[420px]:px-3"
             style={{ fontFamily: 'var(--font-heading)' }}>
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
             </svg>
-            {t.deposit}
+            <span className="max-[360px]:hidden">{t.deposit}</span>
           </button>
 
           {/* Wallet Balance */}
           <div className="relative flex-shrink-0">
             <button onClick={() => { playClick(); setShowDropdown(v => !v); }}
-              className="flex items-center gap-2 rounded-2xl px-3 py-2 transition-all"
+              className="flex items-center gap-2 rounded-2xl px-3 py-2 transition-all max-[420px]:px-2 max-[420px]:gap-1.5"
               style={{
                 background: 'rgba(255,255,255,0.04)',
                 border: '1px solid rgba(255,255,255,0.08)',
@@ -91,11 +89,11 @@ export function Header() {
                   {CURRENCY_ICONS[selectedCurrency]}
                 </span>
               </div>
-              <div className="text-left">
-                <p className="text-[9px] leading-none tracking-wider font-medium" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <div className="text-left min-w-0">
+                <p className="text-[9px] leading-none tracking-wider font-medium max-[360px]:hidden" style={{ color: 'rgba(255,255,255,0.4)' }}>
                   {selectedCurrency}
                 </p>
-                <p className="text-sm font-bold leading-tight text-white tabular-nums">
+                <p className="text-sm font-bold leading-tight text-white tabular-nums truncate">
                   {formatBalance(wallet[selectedCurrency], selectedCurrency)}
                 </p>
               </div>
@@ -147,6 +145,10 @@ export function Header() {
       </header>
 
       {showDeposit && <DepositModal onClose={() => setShowDeposit(false)} />}
+    </>
+  );
+}
+
     </>
   );
 }
