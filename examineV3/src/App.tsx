@@ -2,6 +2,7 @@ import { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import { WalletProvider } from './context/WalletContext';
 import { LanguageProvider, useLanguage, LANGUAGE_NAMES, type Language } from './context/LanguageContext';
 import { Header } from './components/Header';
+import { OnlineCounter } from './components/OnlineCounter';
 import { DiceGame } from './games/DiceGame';
 import { CoinFlipGame } from './games/CoinFlipGame';
 import { CrashGame } from './games/CrashGame';
@@ -510,6 +511,9 @@ function AppInner() {
                 }}>
                   <div className="flex items-center justify-between gap-3">
                     <div>
+                      <div className="mb-2">
+                        <OnlineCounter />
+                      </div>
                       <p className="text-[10px] tracking-[0.2em] font-medium" style={{ color: 'rgba(255,215,0,0.5)' }}>PREMIUM GAMES</p>
                       <h2 className="text-2xl font-extrabold text-white font-heading tracking-wide">GAME LOBBY</h2>
                     </div>
